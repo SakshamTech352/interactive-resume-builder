@@ -1,154 +1,267 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Interactive Resume Builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ResumeCraft | Interactive Resume Builder</title>
+
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-
-  <style>
-    /* Makes icon+input stay aligned */
-    .input-with-icon {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .input-with-icon i {
-      font-size: 20px;
-      color: #333;
-      min-width: 20px;
-      text-align: center;
-    }
-    .input-with-icon input {
-      flex: 1;
-      padding: 6px;
-      font-size: 14px;
-    }
-  </style>
 </head>
-<body>
-  <h1>Interactive Resume Builder</h1>
 
-  <!-- Controls -->
-  <div class="controls">
-    <label>Font Size:
+<body>
+
+  <!-- Main Header -->
+  <header class="main-header">
+    <div class="brand">
+      <i class="fa-solid fa-file-lines"></i>
+      <span>ResumeCraft</span>
+    </div>
+
+    <p class="tagline">Build your future, one resume at a time.</p>
+
+    <h1>Create Your Professional Resume</h1>
+
+    <p class="subtitle">
+      Fill in your details, customize your design, and create a resume
+      that represents you.
+    </p>
+  </header>
+
+
+  <!-- Customization Controls -->
+  <section class="controls">
+
+    <h2><i class="fa-solid fa-palette"></i> Customize Your Resume</h2>
+
+    <div class="control-group">
+
+      <label for="fontSize">
+        <i class="fa-solid fa-text-height"></i> Font Size
+      </label>
+
       <select id="fontSize">
         <option value="14px">14px</option>
         <option value="16px" selected>16px</option>
         <option value="18px">18px</option>
         <option value="20px">20px</option>
       </select>
-    </label>
-    <label>Font Family:
+
+    </div>
+
+    <div class="control-group">
+
+      <label for="fontFamily">
+        <i class="fa-solid fa-font"></i> Font Family
+      </label>
+
       <select id="fontFamily">
         <option value="Arial" selected>Arial</option>
         <option value="Georgia">Georgia</option>
         <option value="Verdana">Verdana</option>
         <option value="Courier New">Courier New</option>
       </select>
-    </label>
-    <label>Font Color:
+
+    </div>
+
+    <div class="control-group">
+
+      <label for="fontColor">
+        <i class="fa-solid fa-droplet"></i> Font Color
+      </label>
+
       <input type="color" id="fontColor" value="#000000">
-    </label>
-    <button onclick="previewResume()">Preview</button>
-    <button onclick="downloadPDF()">Download PDF</button>
-  </div>
 
-  <!-- Input Form -->
-  <div class="form-section">
-    <h2>Personal Information</h2>
+    </div>
 
-    <label for="profilePic">Profile Picture:</label>
+    <div class="action-buttons">
+
+      <button onclick="previewResume()" class="preview-btn">
+        <i class="fa-solid fa-eye"></i> Preview Resume
+      </button>
+
+      <button onclick="downloadPDF()" class="download-btn">
+        <i class="fa-solid fa-download"></i> Download PDF
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- Personal Information -->
+  <section class="form-section">
+
+    <h2><i class="fa-solid fa-user"></i> Personal Information</h2>
+
+    <p class="section-description">
+      Start by telling us a little about yourself.
+    </p>
+
+    <label for="profilePic">Profile Picture</label>
     <input type="file" id="profilePic" accept="image/*">
 
-    <label for="fullName">Full Name:</label>
-    <input type="text" id="fullName" placeholder="Full Name">
+    <label for="fullName">Full Name</label>
+    <input type="text" id="fullName" placeholder="Enter your full name">
 
-    <label for="email">Email:</label>
-    <input type="text" id="email" placeholder="Email">
+    <label for="email">Email Address</label>
+    <input type="email" id="email" placeholder="example@gmail.com">
 
-    <label for="phone">Phone:</label>
-    <input type="text" id="phone" placeholder="Phone">
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" placeholder="Enter your phone number">
 
-    <label for="github">GitHub Link:</label>
+    <label for="github">GitHub Profile</label>
     <div class="input-with-icon">
       <i class="fab fa-github"></i>
-      <input type="text" id="github" placeholder="GitHub Link">
+      <input type="text" id="github" placeholder="https://github.com/username">
     </div>
 
-    <label for="linkedin">LinkedIn Link:</label>
+    <label for="linkedin">LinkedIn Profile</label>
     <div class="input-with-icon">
       <i class="fab fa-linkedin"></i>
-      <input type="text" id="linkedin" placeholder="LinkedIn Link">
+      <input type="text" id="linkedin" placeholder="LinkedIn profile URL">
     </div>
 
-    <label for="aboutMe">About Me:</label>
-    <textarea id="aboutMe" placeholder="About Me"></textarea>
-  </div>
+    <label for="aboutMe">About Me</label>
+    <textarea id="aboutMe"
+      placeholder="Write a short professional introduction about yourself..."></textarea>
 
-  <!-- Left Column Dynamic Sections -->
-  <div class="form-section">
-    <h2>Skills</h2>
-    <div id="skills"></div>
-    <button onclick="addField('skills')">Add Skill</button>
-  </div>
+  </section>
 
-  <div class="form-section">
-    <h2>Education</h2>
-    <div id="education"></div>
-    <button onclick="addField('education')">Add Education</button>
-  </div>
 
-  <div class="form-section">
-    <h2>Hobbies</h2>
-    <div id="hobbies"></div>
-    <button onclick="addField('hobbies')">Add Hobby</button>
-  </div>
+  <!-- Resume Details -->
+  <main class="form-container">
 
-  <div class="form-section">
-    <h2>Languages</h2>
-    <div id="languages"></div>
-    <button onclick="addField('languages')">Add Language</button>
-  </div>
+    <!-- Skills -->
+    <section class="form-section">
+      <h2><i class="fa-solid fa-lightbulb"></i> Skills</h2>
+      <p class="section-description">Highlight your strengths and abilities.</p>
+      <div id="skills"></div>
+      <button onclick="addField('skills')" class="add-btn">
+        <i class="fa-solid fa-plus"></i> Add Skill
+      </button>
+    </section>
 
-  <!-- Right Column Dynamic Sections -->
-  <div class="form-section">
-    <h2>Experience</h2>
-    <div id="experience"></div>
-    <button onclick="addField('experience')">Add Experience</button>
-  </div>
 
-  <div class="form-section">
-    <h2>Achievements</h2>
-    <div id="achievements"></div>
-    <button onclick="addField('achievements')">Add Achievement</button>
-  </div>
+    <!-- Education -->
+    <section class="form-section">
+      <h2><i class="fa-solid fa-graduation-cap"></i> Education</h2>
+      <p class="section-description">Add your academic qualifications.</p>
+      <div id="education"></div>
+      <button onclick="addField('education')" class="add-btn">
+        <i class="fa-solid fa-plus"></i> Add Education
+      </button>
+    </section>
 
-  <div class="form-section">
-    <h2>Certificates</h2>
-    <div id="certificates"></div>
-    <button onclick="addField('certificates')">Add Certificate</button>
-  </div>
 
-  <div class="form-section">
-    <h2>Projects</h2>
-    <div id="projects"></div>
-    <button onclick="addField('projects')">Add Project</button>
-  </div>
+    <!-- Hobbies -->
+    <section class="form-section">
+      <h2><i class="fa-solid fa-heart"></i> Hobbies</h2>
+      <p class="section-description">Tell us about your interests.</p>
+      <div id="hobbies"></div>
+      <button onclick="addField('hobbies')" class="add-btn">
+        <i class="fa-solid fa-plus"></i> Add Hobby
+      </button>
+    </section>
+
+
+    <!-- Languages -->
+    <section class="form-section">
+      <h2><i class="fa-solid fa-language"></i> Languages</h2>
+      <p class="section-description">Add the languages you know.</p>
+      <div id="languages"></div>
+      <button onclick="addField('languages')" class="add-btn">
+        <i class="fa-solid fa-plus"></i> Add Language
+      </button>
+    </section>
+
+
+    <!-- Experience -->
+    <section class="form-section">
+      <h2><i class="fa-solid fa-briefcase"></i> Experience</h2>
+      <p class="section-description">Showcase your professional experience.</p>
+      <div id="experience"></div>
+      <button onclick="addField('experience')" class="add-btn">
+        <i class="fa-solid fa-plus"></i> Add Experience
+      </button>
+    </section>
+
+
+    <!-- Achievements -->
+    <section class="form-section">
+      <h2><i class="fa-solid fa-trophy"></i> Achievements</h2>
+      <p class="section-description">Share your accomplishments.</p>
+      <div id="achievements"></div>
+      <button onclick="addField('achievements')" class="add-btn">
+        <i class="fa-solid fa-plus"></i> Add Achievement
+      </button>
+    </section>
+
+
+    <!-- Certificates -->
+    <section class="form-section">
+      <h2><i class="fa-solid fa-certificate"></i> Certificates</h2>
+      <p class="section-description">Add your certifications and courses.</p>
+      <div id="certificates"></div>
+      <button onclick="addField('certificates')" class="add-btn">
+        <i class="fa-solid fa-plus"></i> Add Certificate
+      </button>
+    </section>
+
+
+    <!-- Projects -->
+    <section class="form-section">
+      <h2><i class="fa-solid fa-code"></i> Projects</h2>
+      <p class="section-description">Show the projects you have worked on.</p>
+      <div id="projects"></div>
+      <button onclick="addField('projects')" class="add-btn">
+        <i class="fa-solid fa-plus"></i> Add Project
+      </button>
+    </section>
+
+  </main>
+
 
   <!-- Resume Preview -->
-  <div id="resumePreview" class="resume">
-    <!-- Filled dynamically by JS -->
-  </div>
+  <section class="preview-container">
 
-    <!-- Footer -->
+    <div class="preview-heading">
+      <h2><i class="fa-solid fa-file-pdf"></i> Your Resume Preview</h2>
+      <p>Review your information before downloading.</p>
+    </div>
+
+    <div id="resumePreview" class="resume">
+      <!-- Resume will be generated dynamically by JavaScript -->
+    </div>
+
+  </section>
+
+
+  <!-- Footer -->
   <footer class="footer">
-    <p>&copy; 2025 Interactive Resume Builder | Built with ❤️ </p>
+
+    <div class="footer-brand">
+      <i class="fa-solid fa-file-lines"></i>
+      ResumeCraft
+    </div>
+
+    <p>Designed to help you present your best professional self.</p>
+
+    <p>&copy; 2026 ResumeCraft. Built with
+      <i class="fa-solid fa-heart"></i> and JavaScript.
+    </p>
+
   </footer>
 
+
+  <!-- JavaScript -->
   <script src="script.js"></script>
+
 </body>
 </html>
-
